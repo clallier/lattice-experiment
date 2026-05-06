@@ -87,9 +87,9 @@ const schemes = {
 const config = {
     mode: 'textured',
     cameraType: 'perspective',
-    speed: 0.4,
+    speed: 0.06,
     elevation: 4.5,
-    frequency: 0.05,
+    frequency: 0.03,
     count: 100,
     spacing: 0.5,
     background: '[Dark] Midnight',
@@ -97,9 +97,9 @@ const config = {
     setOriginalMatch: function () {
         this.mode = 'textured';
         this.cameraType = 'perspective';
-        this.speed = 0.1;
+        this.speed = 0.04;
         this.elevation = 6.0;
-        this.frequency = 0.02;
+        this.frequency = 0.01;
         this.background = '[Dark] Midnight';
         this.scheme = 'Original';
         activeCamera.position.set(20, 5, 24); // User's preferred 'Perfect Match' angle
@@ -129,7 +129,7 @@ gui.add(config, 'frequency', 0.01, 0.2);
 const folder = gui.addFolder('Presets');
 folder.add(config, 'background', Object.keys(backgrounds)).onChange(updateBackground);
 folder.add(config, 'scheme', Object.keys(schemes));
-folder.add(config, 'setOriginalMatch').name('✨ Perfect Match (Original)');
+folder.add(config, 'setOriginalMatch').name('✨ Perfect Match');
 folder.add(config, 'logCameraState').name('📸 Log Camera State');
 
 function updateCamera() {
@@ -167,7 +167,7 @@ const totalSize = config.count * config.spacing;
 
 // 1. Nodes (InstancedMesh)
 const nodeGeom = new THREE.SphereGeometry(0.1, 8, 8);
-const nodeMat = new THREE.MeshBasicMaterial();
+const nodeMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.8 });
 const iMesh = new THREE.InstancedMesh(nodeGeom, nodeMat, config.count * config.count);
 scene.add(iMesh);
 
